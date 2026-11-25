@@ -1,7 +1,7 @@
 # Modelos e limites do agente. O código não escolhe modelo: tudo vem daqui,
 # validado na inicialização (src/agente_voz/config.py).
 language: pt-BR
-instructions_file: src/agente_voz/agent/instructions.md
+instructions_file: ../src/agente_voz/agent/instructions.md   # relativo a este arquivo
 
 models:
   stt:

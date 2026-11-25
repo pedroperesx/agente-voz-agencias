@@ -62,28 +62,37 @@
 
 ### Tarefa 4 — Caso de uso
 
-- [ ] `find_branches.py`: CEP válido → localidade → agências do município → ranking → resultado
+- [x] `find_branches.py`: CEP válido → localidade → agências do município → ranking → resultado
       tipado (`Found`, `NoBranches`); repassa `CepNotFound`/`LookupUnavailable`.
-- [ ] Testes com fakes.
+- [x] Testes com fakes.
 
 ### Tarefa 5 — Agente e tool
 
-- [ ] `instructions.md` seguindo `voice-prompting` (identidade, limites, fluxo, confirmação do CEP).
-- [ ] `assistant.py`: `@function_tool buscar_agencias_por_cep(cep)`; uma frase por situação do
+- [x] `instructions.md` seguindo `voice-prompting` (identidade, limites, fluxo, confirmação do CEP).
+- [x] `assistant.py`: `@function_tool buscar_agencias_por_cep(cep)`; uma frase por situação do
       contrato (`new-tool`).
-- [ ] Testes da tool para cada linha do contrato.
+- [x] Testes da tool para cada linha do contrato.
 
 ### Tarefa 6 — Configuração e entrypoint
 
-- [ ] `config.py`: Pydantic, provedores restritos aos suportados, arquivo de instruções existente.
-- [ ] `main.py`: monta STT/LLM/TTS/VAD a partir da config; `AgentServer` + `cli.run_app`.
-- [ ] Testes: config válida carrega; provedor desconhecido e arquivo ausente falham com mensagem clara;
+- [x] `config.py`: Pydantic, provedores restritos aos suportados, arquivo de instruções existente.
+- [x] `main.py`: monta STT/LLM/TTS/VAD a partir da config; `AgentServer` + `cli.run_app`.
+- [x] Testes: config válida carrega; provedor desconhecido e arquivo ausente falham com mensagem clara;
       montagem dos componentes com chaves fictícias não faz rede.
+
+> **Desvios (tarefa 6):** (1) o teste monta os plugins (`build_plugins`), não a `AgentSession`:
+> construí-la dispara um aquecimento do LLM com chamada de rede. (2) Sem detector de turno por
+> modelo no MVP — VAD (Silero) + endpointing do STT; o detector do LiveKit Inference fica como
+> próximo passo. (3) `word_timestamps` da Cartesia desligado por config: os modelos `sonic` não
+> suportam em pt-BR e só avisam no log.
 
 ### Tarefa 7 — Evals de conversa
 
-- [ ] `tests/evals/test_conversa.py` (`llm`): saudação pede o CEP sem markdown; com CEP falado o
+- [x] `tests/evals/test_conversa.py` (`llm`): saudação pede o CEP sem markdown; com CEP falado o
       agente chama a tool; pedido fora do escopo é recusado com educação.
+
+> **Nota (tarefa 7):** as evals estão escritas e coletadas pelo pytest, mas **não foram executadas**
+> — as chaves do projeto são fictícias. Rodar com `make evals` quando houver chave real.
 
 ### Tarefa 8 — Documentação
 
