@@ -1,0 +1,5 @@
+{"@odata.context":"https://was-p.bcnet.bcb.gov.br/olinda/servico/Informes_Agencias/versao/v1/odata$metadata#Agencias(NomeAgencia,Endereco,Numero,Bairro,Cep,Municipio,UF,DDD,Telefone)","value":[
+{"NomeAgencia":"SAO PAULO","Endereco":"R.SAO BENTO","Numero":"","Bairro":"CENTRO","Cep":"01011-100","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"40033001"},
+{"NomeAgencia":"EMPRESA PCA ARVORE","Endereco":"AV.JABAQUARA,424","Numero":"","Bairro":"MIRANDOPOLIS","Cep":"04046-000","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"28532500"},
+{"NomeAgencia":"PAULISTA","Endereco":"AV PAULISTA","Numero":"1230","Bairro":"BELA VISTA","Cep":"01310-100","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"37087500"}
+]}

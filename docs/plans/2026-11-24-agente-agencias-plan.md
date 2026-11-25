@@ -43,22 +43,22 @@
 
 ### Tarefa 2 — Domínio
 
-- [ ] `cep.py`: aceita "01311-000", "01311 000", "0 1 3 1 1 0 0 0", "01.311-000"; recusa 7/9
+- [x] `cep.py`: aceita "01311-000", "01311 000", "0 1 3 1 1 0 0 0", "01.311-000"; recusa 7/9
       dígitos e vazio.
-- [ ] `branches.py`: ranking (mesmo bairro → menor distância numérica de CEP → nome), limite N,
+- [x] `branches.py`: ranking (mesmo bairro → menor distância numérica de CEP → nome), limite N,
       ignora agência com CEP inválido no fim da lista.
-- [ ] `speech.py`: expande `R.`, `AV.`, `PCA`, `AL.`, `TV.`, `EST.`, `ROD.`; caixa de título com
+- [x] `speech.py`: expande `R.`, `AV.`, `PCA`, `AL.`, `TV.`, `EST.`, `ROD.`; caixa de título com
       preposições minúsculas; telefone e CEP em grupos de dígitos; frase de resultado.
-- [ ] `ports.py`: Protocols e erros (`CepNotFound`, `LookupUnavailable`).
-- [ ] Testes parametrizados de cada regra.
+- [x] `ports.py`: Protocols e erros (`CepNotFound`, `LookupUnavailable`).
+- [x] Testes parametrizados de cada regra.
 
 ### Tarefa 3 — Adaptadores
 
-- [ ] `viacep.py`: URL, `{"erro": true}` → `CepNotFound`, status/timeout/JSON → `LookupUnavailable`.
-- [ ] `bcb.py`: `$filter` com `%20`, `$select` só dos campos usados; tolera lixo após o JSON;
+- [x] `viacep.py`: URL, `{"erro": true}` → `CepNotFound`, status/timeout/JSON → `LookupUnavailable`.
+- [x] `bcb.py`: `$filter` com `%20`, `$select` só dos campos usados; tolera lixo após o JSON;
       erros → `LookupUnavailable`.
-- [ ] `cache.py`: TTL com relógio injetável; não guarda falhas.
-- [ ] Testes com `httpx.MockTransport` e fixtures reduzidas de respostas reais.
+- [x] `cache.py`: TTL com relógio injetável; não guarda falhas.
+- [x] Testes com `httpx.MockTransport` e fixtures reduzidas de respostas reais.
 
 ### Tarefa 4 — Caso de uso
 
