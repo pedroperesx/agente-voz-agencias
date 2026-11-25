@@ -1,0 +1,25 @@
+# Modelos e limites do agente. O código não escolhe modelo: tudo vem daqui,
+# validado na inicialização (src/agente_voz/config.py).
+language: pt-BR
+instructions_file: src/agente_voz/agent/instructions.md
+
+models:
+  stt:
+    provider: deepgram
+    model: nova-3
+  llm:
+    provider: anthropic
+    model: claude-opus-5-5
+    max_tokens: 1024
+  tts:
+    provider: cartesia
+    model: sonic-3
+    # Id de voz ilustrativo: escolha uma voz pt-BR no catálogo da Cartesia.
+    voice: 00000000-0000-0000-0000-000000000000
+
+branches:
+  max_results: 3
+  cache_ttl_seconds: 21600   # 6 h — a base do Banco Central é atualizada diariamente
+
+http:
+  timeout_seconds: 5

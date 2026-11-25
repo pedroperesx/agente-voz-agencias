@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make verify)",
+      "Bash(make test)",
+      "Bash(make lint)",
+      "Bash(pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(lint-imports)",
+      "Bash(mypy)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(make evals)",
+      "Bash(make console)"
+    ]
+  }
+}
