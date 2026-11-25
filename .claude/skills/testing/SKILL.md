@@ -17,8 +17,10 @@ description: Convenções de teste (pytest + pytest-asyncio, fakes de porta, htt
 
 1. **Fakes > mocks.** `FakeCepLookup` com respostas programadas é melhor que `MagicMock`: quebra
    quando o contrato da porta muda.
-2. **Fixtures reduzidas a partir de respostas reais**, com os mesmos nomes de campo e formatos
-   (`"Cep": "01011-100"`, endereços abreviados). Não invente formato.
+2. **Fixtures reduzidas a partir de respostas reais, com conteúdo real**: copie linhas da API,
+   não só o formato. Uma linha inventada na fixture escondeu o achado R5 (agências de segmento
+   "mais próximas"), que só apareceu ao trocá-la por dados reais. Para casos sintéticos, use os
+   builders de `tests/fakes.py`, que deixam claro que são sintéticos.
 3. **Assira o que vai ser falado** (a string da tool), não detalhes internos.
 4. **Sem tempo real:** o cache recebe um relógio injetável.
 5. **Teste o erro tão bem quanto o acerto:** status 500, timeout, JSON inválido, lista vazia.

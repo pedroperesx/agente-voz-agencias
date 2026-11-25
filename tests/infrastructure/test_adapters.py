@@ -94,7 +94,16 @@ async def test_bcb_monta_filtro_com_percent_20_e_converte_linhas() -> None:
     assert "+" not in raw_query  # com "+" a API responde 400 (ver docstring do adaptador)
     assert "CnpjBase%20eq%20'00000000'%20and%20MunicipioIbge%20eq%20'3550308'" in raw_query
     assert "$select=NomeAgencia,Endereco" in raw_query
-    assert [b.name for b in branches] == ["SAO PAULO", "EMPRESA PCA ARVORE", "PAULISTA"]
+    # O adaptador devolve a base como ela é; o filtro de segmento é regra do caso de uso (R5).
+    assert [b.name for b in branches] == [
+        "SAO PAULO",
+        "EMPRESA PCA ARVORE",
+        "CIB ULTRA 3064",
+        "ESCRITÓRIO WEALTH MANAGEMENT",
+        "AVENIDA PAULISTA",
+        "TRIANON",
+        "AV.BRIG.LUIZ ANTONIO",
+    ]
     assert branches[1] == Branch(
         name="EMPRESA PCA ARVORE",
         address="AV.JABAQUARA,424",
@@ -111,7 +120,7 @@ async def test_bcb_monta_filtro_com_percent_20_e_converte_linhas() -> None:
 async def test_bcb_tolera_lixo_depois_do_json() -> None:
     body = fixture("bcb_agencias_sp.json") + "\n/* fim */"
     directory = BcbBranchDirectory(client(lambda _: httpx.Response(200, text=body)))
-    assert len(await directory.branches_in("3550308")) == 3
+    assert len(await directory.branches_in("3550308")) == 7
 
 
 @pytest.mark.parametrize("ibge", ["355030", "35503080", "3550308' or '1'='1", ""])

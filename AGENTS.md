@@ -85,6 +85,11 @@ python -m agente_voz.main console   # conversa pelo terminal (precisa de chaves 
   não de encoding. O adaptador monta a query string à mão por isso.
 - **A resposta da Olinda pode vir com lixo depois do JSON** em erros (`/*{...}*/`). Nunca assuma
   `response.json()` sem checar o status.
+- **Metade das agências da base não atende o público.** São segmentos (ESTILO, EMPRESA, CORP BANK,
+  CIB, WEALTH...). Em São Paulo, 111 de 239. O caso de uso filtra por nome
+  (`serves_general_public`). Se aparecer uma palavra de segmento nova, adicione-a ali, com teste.
+- **Bairros da base vêm abreviados** (`B VISTA`, `VL MARIANA`): compare com `same_neighborhood`,
+  nunca com igualdade de texto.
 - **Endereços da base vêm abreviados e em maiúsculas** (`R.SAO BENTO`, `AV.JABAQUARA,424`). Lidos
   como estão, soam errados na fala — passe por `domain/speech.py`.
 

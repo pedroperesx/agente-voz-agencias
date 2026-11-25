@@ -1,11 +1,10 @@
 """Conversas reais com o modelo. Não rodam no ``make verify``: custam dinheiro e não são
 determinísticas. Rode com ``make evals`` (chaves reais no .env) ao mexer em instruções ou tool."""
 
-import os
-
 import pytest
 from livekit.agents import AgentSession
 from livekit.plugins import anthropic
+from tests.evals.gate import real_anthropic_key
 from tests.fakes import FakeBranchDirectory, FakeCepLookup, branch
 
 from agente_voz.agent.assistant import BranchAssistant
@@ -15,10 +14,7 @@ from agente_voz.main import DEFAULT_CONFIG
 
 pytestmark = [
     pytest.mark.llm,
-    pytest.mark.skipif(
-        os.environ.get("ANTHROPIC_API_KEY", "ficticia").count("ficticia") > 0,
-        reason="precisa de ANTHROPIC_API_KEY real",
-    ),
+    pytest.mark.skipif(not real_anthropic_key(), reason="precisa de ANTHROPIC_API_KEY real (.env)"),
 ]
 
 

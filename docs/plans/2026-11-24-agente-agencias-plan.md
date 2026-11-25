@@ -96,9 +96,10 @@
 
 ### Tarefa 8 — Documentação
 
-- [ ] `docs/arquitetura.md`, `README.md` (com "Como este projeto foi construído").
+- [x] `docs/arquitetura.md`, `README.md` (com "Como este projeto foi construído").
 
 ### Tarefa 9 — Revisão
 
-- [ ] Revisão com a skill `review`; relatório em `docs/reviews/`; confirmados corrigidos com
-      teste de regressão.
+- [x] Revisão com a skill `review`; relatório em `docs/reviews/`; confirmados corrigidos com
+      teste de regressão. → [`docs/reviews/2026-11-24-agente-agencias.md`](../reviews/2026-11-24-agente-agencias.md):
+      4 confirmados e corrigidos, 2 plausíveis registrados.

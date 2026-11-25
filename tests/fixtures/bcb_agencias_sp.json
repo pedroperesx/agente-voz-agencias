@@ -1,5 +1,9 @@
 {"@odata.context":"https://was-p.bcnet.bcb.gov.br/olinda/servico/Informes_Agencias/versao/v1/odata$metadata#Agencias(NomeAgencia,Endereco,Numero,Bairro,Cep,Municipio,UF,DDD,Telefone)","value":[
 {"NomeAgencia":"SAO PAULO","Endereco":"R.SAO BENTO","Numero":"","Bairro":"CENTRO","Cep":"01011-100","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"40033001"},
 {"NomeAgencia":"EMPRESA PCA ARVORE","Endereco":"AV.JABAQUARA,424","Numero":"","Bairro":"MIRANDOPOLIS","Cep":"04046-000","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"28532500"},
-{"NomeAgencia":"PAULISTA","Endereco":"AV PAULISTA","Numero":"1230","Bairro":"BELA VISTA","Cep":"01310-100","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"37087500"}
+{"NomeAgencia":"CIB ULTRA 3064","Endereco":"AV PAULISTA","Numero":"","Bairro":"B VISTA","Cep":"01310-901","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"42986330"},
+{"NomeAgencia":"ESCRITÓRIO WEALTH MANAGEMENT","Endereco":"AV PAULISTA","Numero":"2028","Bairro":"BELA VISTA","Cep":"01310-901","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"42985800"},
+{"NomeAgencia":"AVENIDA PAULISTA","Endereco":"AV.PAULISTA,2163","Numero":"","Bairro":"CERQUEIRA CESAR","Cep":"01311-933","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"30669900"},
+{"NomeAgencia":"TRIANON","Endereco":"AV.PAULISTA,542/548","Numero":"","Bairro":"BELA VISTA","Cep":"01310-000","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"40033001"},
+{"NomeAgencia":"AV.BRIG.LUIZ ANTONIO","Endereco":"RUA SANTO AMARO","Numero":"","Bairro":"BELA VISTA","Cep":"01315-000","Municipio":"SAO PAULO","UF":"SP","DDD":"11","Telefone":"31072041"}
 ]}

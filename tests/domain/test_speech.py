@@ -86,8 +86,9 @@ def test_found_message_anuncia_quantidade_e_le_uma_por_vez() -> None:
         ],
     )
     assert message == (
-        "Encontrei duas agências do Banco do Brasil em São Paulo, as mais próximas pelo CEP "
-        "0 1 3 1 1, 0 0 0. "
+        # Frase de abertura revisada no achado R1 (docs/reviews/2026-11-24-agente-agencias.md).
+        "Estas são as duas agências do Banco do Brasil mais próximas pelo CEP "
+        "0 1 3 1 1, 0 0 0, em São Paulo. "
         "Primeira: agência Paulista. Endereço: Avenida Paulista, 1230, bairro Bela Vista. "
         "Telefone 1 1, 4 0 0 3, 3 0 0 1. "
         "Segunda: agência São Paulo. Endereço: Rua São Bento, bairro Centro. "
@@ -96,7 +97,9 @@ def test_found_message_anuncia_quantidade_e_le_uma_por_vez() -> None:
 
 
 def test_found_message_singular() -> None:
-    assert found_message(ORIGIN, [_branch()]).startswith("Encontrei uma agência do Banco do Brasil")
+    assert found_message(ORIGIN, [_branch()]).startswith(
+        "Esta é a agência do Banco do Brasil mais próxima pelo CEP"
+    )
 
 
 def test_found_message_nao_tem_markdown_nem_json() -> None:

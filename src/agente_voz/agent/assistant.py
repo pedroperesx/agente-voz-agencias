@@ -31,7 +31,8 @@ def cep_not_found(cep: str) -> str:
 
 def no_branches(city: str) -> str:
     return (
-        f"Não há agência do Banco do Brasil registrada em {city} na base do Banco Central. "
+        f"Não há agência do Banco do Brasil de atendimento ao público registrada em {city} "
+        "na base do Banco Central. "
         "Informe isso e ofereça consultar o CEP de outra cidade."
     )
 

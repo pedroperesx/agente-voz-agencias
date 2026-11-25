@@ -27,8 +27,9 @@ def find(
 
 async def test_sucesso_devolve_frase_pronta_para_fala() -> None:
     answer = await answer_for_cep(find(), "01311-000")
-    assert answer.startswith("Encontrei uma agência do Banco do Brasil em São Paulo")
-    assert "mais próximas pelo CEP 0 1 3 1 1, 0 0 0" in answer
+    assert answer.startswith(
+        "Esta é a agência do Banco do Brasil mais próxima pelo CEP 0 1 3 1 1, 0 0 0, em São Paulo."
+    )
     assert "Primeira: agência Paulista. Endereço: Avenida Paulista, 1000" in answer
 
 
@@ -46,7 +47,9 @@ async def test_cep_inexistente_le_os_digitos_para_confirmar() -> None:
 
 async def test_cidade_sem_agencia() -> None:
     answer = await answer_for_cep(find(directory=FakeBranchDirectory([])), "01311000")
-    assert answer.startswith("Não há agência do Banco do Brasil registrada em São Paulo")
+    assert answer.startswith(
+        "Não há agência do Banco do Brasil de atendimento ao público registrada em São Paulo"
+    )
 
 
 @pytest.mark.parametrize(
@@ -71,4 +74,4 @@ async def test_servico_fora_do_ar_vira_orientacao_e_log_sem_o_cep(
 async def test_tool_registrada_no_agente_e_chamavel() -> None:
     agent = BranchAssistant("instruções", find())
     assert [tool.id for tool in agent.tools] == ["buscar_agencias_por_cep"]
-    assert (await agent.buscar_agencias_por_cep("01311000")).startswith("Encontrei")
+    assert (await agent.buscar_agencias_por_cep("01311000")).startswith("Esta é a agência")
